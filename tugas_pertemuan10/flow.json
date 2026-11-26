@@ -1,0 +1,183 @@
+[
+    {
+        "id": "tab_iot_10",
+        "type": "tab",
+        "label": "Proyek Mini IoT",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "broker_hivemq",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "ui_tab_iot",
+        "type": "ui_tab",
+        "name": "Dashboard IoT",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "ui_group_iot",
+        "type": "ui_group",
+        "name": "Monitoring & Kontrol",
+        "tab": "ui_tab_iot",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "node_mqtt_suhu",
+        "type": "mqtt in",
+        "z": "tab_iot_10",
+        "name": "Sensor Suhu",
+        "topic": "iot/2410020130/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "node_ui_gauge"
+            ]
+        ]
+    },
+    {
+        "id": "node_ui_gauge",
+        "type": "ui_gauge",
+        "z": "tab_iot_10",
+        "name": "Gauge Suhu",
+        "group": "ui_group_iot",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Suhu Ruangan",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "28",
+        "seg2": "35",
+        "x": 410,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "node_ui_switch",
+        "type": "ui_switch",
+        "z": "tab_iot_10",
+        "name": "Kontrol Relay",
+        "label": "Relay GPIO 26",
+        "tooltip": "",
+        "group": "ui_group_iot",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "iot/2410020130/aktuator/relay",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "node_mqtt_relay"
+            ]
+        ]
+    },
+    {
+        "id": "node_mqtt_relay",
+        "type": "mqtt out",
+        "z": "tab_iot_10",
+        "name": "Publish Relay",
+        "topic": "iot/2410020130/aktuator/relay",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_hivemq",
+        "x": 410,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "node_ui_slider",
+        "type": "ui_slider",
+        "z": "tab_iot_10",
+        "name": "Slider PWM",
+        "label": "Kecerahan LED GPIO 2",
+        "tooltip": "",
+        "group": "ui_group_iot",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "iot/2410020130/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "node_mqtt_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "node_mqtt_pwm",
+        "type": "mqtt out",
+        "z": "tab_iot_10",
+        "name": "Publish PWM",
+        "topic": "iot/2410020130/aktuator/pwm",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_hivemq",
+        "x": 410,
+        "y": 300,
+        "wires": []
+    }
+]
